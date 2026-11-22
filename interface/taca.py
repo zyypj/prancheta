@@ -39,15 +39,15 @@ PALETA_PRATA = {
     "escuro": "#858e96",
     "sombra": "#565d64",
 }
-PALETA_COBRE = {
-    "brilho": "#ffe3c4",
-    "claro": "#f2b27a",
-    "medio": "#d98a4e",
-    "escuro": "#a35f2e",
-    "sombra": "#6e3e1c",
+PALETA_PLATINA = {
+    "brilho": "#ffffff",
+    "claro": "#f1efe6",
+    "medio": "#d6d2c2",
+    "escuro": "#a19c88",
+    "sombra": "#6b675a",
 }
-BRANCO_DA_BOLA = "#f7f7f2"
-PRETO_DA_BOLA = "#2a2a2a"
+VERDE_DA_COPA = "#2f8f46"
+VERDE_ESCURO_DA_COPA = "#1d5e2e"
 ESTRELA_SERIE_A = {
     (coluna, linha): PALETA_OURO["brilho"] for coluna, linha in ((0, 4), (-1, 5), (0, 5), (1, 5), (0, 6))
 }
@@ -66,16 +66,21 @@ LETRA_SERIE_B = {
         (0, 7),
     )
 }
-LETRA_DA_COPA = {
-    (coluna, linha): PALETA_COBRE["sombra"]
-    for coluna, linha in ((-1, 8), (0, 8), (-1, 9), (1, 9), (-1, 10), (0, 10), (-1, 11), (-1, 12))
+ARO_DA_COPA = {
+    **{(coluna, 0): PALETA_OURO["claro"] for coluna in range(-7, 8)},
+    **{(coluna, 1): PALETA_OURO["medio"] for coluna in (-7, -6, 6, 7)},
 }
-BOLA_DA_COPA = {
-    (coluna, linha): BRANCO_DA_BOLA
-    for linha, meia_largura in enumerate((1, 2, 2, 2, 1))
-    for coluna in range(-meia_largura, meia_largura + 1)
+NO_DA_COPA = {(coluna, 14): PALETA_OURO["claro" if coluna < 1 else "escuro"] for coluna in range(-2, 3)}
+FRISO_DA_COPA = {(coluna, 19): PALETA_OURO["claro" if coluna < 2 else "escuro"] for coluna in range(-5, 6)}
+MEDALHAO_DA_COPA = {
+    **{
+        (coluna, linha): VERDE_DA_COPA
+        for linha, meia_largura in ((3, 1), (4, 2), (5, 2), (6, 2), (7, 1))
+        for coluna in range(-meia_largura, meia_largura + 1)
+    },
+    **{posicao: VERDE_ESCURO_DA_COPA for posicao in ((2, 5), (2, 6), (1, 7))},
+    **{posicao: PALETA_OURO["claro"] for posicao in ((0, 4), (-1, 5), (0, 5), (1, 5), (0, 6))},
 }
-GOMOS_DA_BOLA = {posicao: PRETO_DA_BOLA for posicao in ((0, 2), (-2, 1), (2, 1), (-1, 4), (1, 4))}
 TACAS = {
     "serie_a": {
         "perfil": (
@@ -117,12 +122,13 @@ TACAS = {
         "detalhes": LETRA_SERIE_B,
     },
     "copa": {
-        "perfil": (1, 2, 2, 2, 1, 4, 6.5, 8, 8, 7.5, 7, 6, 4.5, 3, 1.5, 2.5, 1.5, 2.5, 4, 5.5, 6.5, 6.5),
+        "perfil": (7, 7, 6.8, 6.5, 6.2, 5.8, 5.4, 5, 4.5, 4, 3.2, 2.2, 1.5, 1.5, 2.5, 1.5, 1.5, 3, 4.5, 5.5, 6.5, 6.5),
         "boca": None,
-        "alca": (9.5, 10, 3, 3.6),
-        "paleta": PALETA_COBRE,
-        "base": "#7a2e2e",
-        "detalhes": {**BOLA_DA_COPA, **GOMOS_DA_BOLA, **LETRA_DA_COPA},
+        "alca": (8.6, 5.5, 3.3, 5.3),
+        "paleta": PALETA_PLATINA,
+        "paleta_alca": PALETA_OURO,
+        "base": "#1f4a30",
+        "detalhes": {**ARO_DA_COPA, **NO_DA_COPA, **FRISO_DA_COPA, **MEDALHAO_DA_COPA},
     },
 }
 TACA_DA_DIVISAO = {1: "serie_a", 2: "serie_b"}
@@ -244,7 +250,7 @@ def cor_da_taca(taca, coluna, linha):
 
 def pintar_alcas(pixels, taca, topo):
     """
-    Pinta as duas alças da taça, nas laterais do bojo.
+    Pinta as duas alças da taça, nas laterais do bojo, com a paleta própria das alças quando a taça tiver uma.
 
     Args:
         pixels (list[list]): Grade de cores da arte.
@@ -252,12 +258,13 @@ def pintar_alcas(pixels, taca, topo):
         topo (int): Linha do alto da taça.
     """
     centro_x, centro_y, raio_x, raio_y = taca["alca"]
+    paleta = taca.get("paleta_alca", taca["paleta"])
     for lado, tom in ((-1, "medio"), (1, "escuro")):
         for y in range(ALTURA_TACA):
             for x in range(4, 14):
                 distancia = math.hypot((x - centro_x) / raio_x, (y - centro_y) / raio_y)
                 if 0.72 <= distancia <= 1.12 and x > taca["perfil"][y]:
-                    pintar(pixels, CENTRO_ARTE + lado * x, topo + y, taca["paleta"][tom])
+                    pintar(pixels, CENTRO_ARTE + lado * x, topo + y, paleta[tom])
 
 
 def pintar_taca(pixels, taca, topo, faixa_de_brilho):
