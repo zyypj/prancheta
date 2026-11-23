@@ -7,6 +7,7 @@ from rich.text import Text
 
 from config import NOMES_ESTILOS, PAUSA_RAPIDA
 from elenco.escalacao import limitar, rotulo
+from interface.cores import nome_com_gradiente
 from interface.entrada import (
     TECLADO_REAL,
     TEM_EMOJI,
@@ -381,8 +382,8 @@ def cabecalho(partida, clube_jogador):
     tempo = "1º TEMPO" if partida["tempo"] == 1 else "2º TEMPO"
     clima = "  [cyan]chuva forte[/]" if partida["chuva"] else ""
     console.print(
-        f" [bold {casa['cor']}]{casa['nome']}[/] [bold]{casa['gols']} x {fora['gols']}[/]"
-        f" [bold {fora['cor']}]{fora['nome']}[/]"
+        f" {nome_com_gradiente(casa)} [bold]{casa['gols']} x {fora['gols']}[/]"
+        f" {nome_com_gradiente(fora)}"
         f"   [dim]{tempo}[/] [bold]{minuto_texto(partida)}[/]{clima}"
     )
     meu = partida["times"][clube_jogador]

@@ -33,6 +33,7 @@ from interface.treino import tela_treino
 from liga.bastidores import aplicar_bastidor, cobrar_promessa, sortear_bastidor, sortear_entrevista
 from liga.carreira import (
     assumir_clube,
+    atualizar_cores,
     atualizar_reputacao,
     avaliar_diretoria,
     chance_de_demissao,
@@ -714,6 +715,7 @@ def abrir_save(recursos):
         with console.status("Atualizando o save para a versão com Série B..."):
             migrar_save(estado, recursos["clubes"], recursos["nomes"], recursos["frases"])
     if estado:
+        atualizar_cores(estado, recursos["clubes"])
         central(estado, recursos)
     else:
         telas.mostrar_mensagem("Save corrompido ou inválido.", "red")

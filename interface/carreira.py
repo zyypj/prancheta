@@ -3,6 +3,7 @@ from rich.table import Table
 from config import DIVISOES, NIVEIS, REPUTACAO_MAXIMA
 from elenco.escalacao import rotulo
 from interface.campo import barra
+from interface.cores import nome_com_gradiente
 from interface.entrada import confirmar, console, ler_opcao, pausar
 from interface.telas import titulo
 from liga.carreira import situacao_na_nova_copa
@@ -35,7 +36,7 @@ def mostrar_virada(estado, fechamento):
     nomes = estado["clubes"]
     for divisao, clube_id in fechamento["campeoes"].items():
         clube = nomes[clube_id]
-        console.print(f" Campeão da {DIVISOES[divisao]}: [bold {clube['cor']}]{clube['nome']}[/]")
+        console.print(f" Campeão da {DIVISOES[divisao]}: {nome_com_gradiente(clube)}")
     if fechamento["subiram"]:
         console.print(
             "\n [green]Sobem para a Série A:[/] " + ", ".join(nomes[c]["nome"] for c in fechamento["subiram"])
@@ -112,7 +113,7 @@ def escolher_proposta(estado, propostas, titulo_tela, texto_recusa, confirmar_re
             clube = estado["clubes"][proposta["clube_id"]]
             tabela.add_row(
                 str(numero),
-                f"[bold {clube['cor']}]{clube['nome']}[/]",
+                f"{nome_com_gradiente(clube)}",
                 DIVISOES[clube.get("divisao", 1)],
                 NIVEIS[clube["nivel"]]["nome"],
                 str(clube["forca"]),
@@ -143,7 +144,7 @@ def mostrar_nova_temporada(estado, relatorio):
     clube = clube_do_jogador(estado)
     titulo(f"TEMPORADA {estado['temporada']}")
     console.print(
-        f" [bold {clube['cor']}]{clube['nome']}[/] na {DIVISOES[clube.get('divisao', 1)]}"
+        f" {nome_com_gradiente(clube)} na {DIVISOES[clube.get('divisao', 1)]}"
         f"   Meta: [bold]{meta_do_clube(clube)[0]}[/]"
     )
     console.print(f" Formato: [bold]{formato_da_temporada(estado)['nome']}[/]")

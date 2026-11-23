@@ -216,6 +216,7 @@ def montar_time(clube, plano, em_casa):
         "nome": clube["nome"],
         "sigla": clube["sigla"],
         "cor": clube["cor"],
+        "cores": clube.get("cores"),
         "forca": clube["forca"],
         "plano": dict(plano),
         "ofensividade_base": plano["ofensividade"],

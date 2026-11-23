@@ -717,6 +717,21 @@ def propostas_da_janela(estado):
     return propostas
 
 
+def atualizar_cores(estado, clubes_base):
+    """
+    Copia para os clubes do save as cores primária e secundária de times.json, que saves antigos não têm.
+
+    Args:
+        estado (dict): Estado da carreira.
+        clubes_base (list[dict]): Clubes lidos de times.json.
+    """
+    for base in clubes_base:
+        clube = estado["clubes"].get(base["id"])
+        if clube and "cores" in base:
+            clube["cor"] = base["cor"]
+            clube["cores"] = list(base["cores"])
+
+
 def migrar_save(estado, clubes_base, banco, frases):
     """
     Atualiza um save da versão 2 (uma divisão só, uma temporada) para a versão atual.

@@ -31,6 +31,7 @@ from elenco.escalacao import (
 )
 from elenco.treino import pode_treinar
 from interface.campo import barra
+from interface.cores import cores_do_clube, nome_com_gradiente
 from interface.entrada import console, ler_opcao, limpar, pausar
 from interface.taca import animar_taca, taca_do_titulo
 from liga.copa import situacao_do_clube
@@ -131,7 +132,7 @@ def escolher_clube(clubes_base):
     for numero, clube in enumerate(clubes_base, start=1):
         tabela.add_row(
             str(numero),
-            f"[bold {clube['cor']}]{clube['nome']}[/]",
+            f"{nome_com_gradiente(clube)}",
             DIVISOES[clube.get("divisao", 1)],
             NIVEIS[clube["nivel"]]["nome"],
             f"{nivel_de_forca(clube['forca'])} {clube['forca']}",
@@ -160,7 +161,7 @@ def texto_jogo(estado, jogo):
     """
     casa = estado["clubes"][jogo[0]]
     fora = estado["clubes"][jogo[1]]
-    return f"[bold {casa['cor']}]{casa['nome']}[/] x [bold {fora['cor']}]{fora['nome']}[/]"
+    return f"{nome_com_gradiente(casa)} x {nome_com_gradiente(fora)}"
 
 
 def texto_ultimos(letras):
@@ -862,8 +863,7 @@ def mostrar_fim_de_jogo(estado, resultado):
     fora = estado["clubes"][resultado["visitante"]]
     titulo("FIM DE JOGO")
     console.print(
-        f" [bold {casa['cor']}]{casa['nome']}[/] [bold]{resultado['gm']} x {resultado['gv']}[/]"
-        f" [bold {fora['cor']}]{fora['nome']}[/]"
+        f" {nome_com_gradiente(casa)} [bold]{resultado['gm']} x {resultado['gv']}[/] {nome_com_gradiente(fora)}"
     )
     agregado = placar_agregado(estado, resultado)
     if agregado:
@@ -1004,7 +1004,7 @@ def linhas_do_titulo(estado, informacao):
     clube = clube_do_jogador(estado)
     if informacao["titulo"] == "copa":
         return [
-            f" [bold {clube['cor']}]{clube['nome']} é campeão da Copa Prancheta![/]",
+            f" {nome_com_gradiente(clube)}[bold] é campeão da Copa Prancheta![/]",
             linha_de_resultado(estado, informacao["jogo"]),
             f" Prêmio de {dinheiro(PREMIO_TITULO_COPA)} já está no caixa.",
         ]
@@ -1017,7 +1017,7 @@ def linhas_do_titulo(estado, informacao):
     else:
         situacao = f" Título confirmado na última rodada, com {pontos} pontos."
     return [
-        f" [bold {clube['cor']}]{clube['nome']} é campeão da {DIVISOES[divisao]}![/]",
+        f" {nome_com_gradiente(clube)}[bold] é campeão da {DIVISOES[divisao]}![/]",
         situacao,
         f" O prêmio de {dinheiro(PREMIO_CAMPEAO[divisao])} entra no caixa no fim da temporada.",
     ]
@@ -1050,7 +1050,7 @@ def mostrar_titulo(estado, informacao):
 
     limpar()
     taca = taca_do_titulo(informacao["titulo"], divisao_do_jogador(estado))
-    animar_taca(clube_do_jogador(estado)["cor"], desenhar_tela, taca)
+    animar_taca(cores_do_clube(clube_do_jogador(estado)), desenhar_tela, taca)
     pausar("Enter para continuar...")
 
 
@@ -1301,7 +1301,7 @@ def mostrar_clube_na_lista(estado, numero, clube_id):
     """
     clube = estado["clubes"][clube_id]
     marca = " [yellow]◄ seu clube[/]" if clube_id == estado["clube_id"] else ""
-    console.print(f" {numero:>2} - [bold {clube['cor']}]{clube['nome']}[/]  [dim]força {clube['forca']}[/]{marca}")
+    console.print(f" {numero:>2} - {nome_com_gradiente(clube)}  [dim]força {clube['forca']}[/]{marca}")
 
 
 def nome_na_chave(clube):

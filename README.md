@@ -141,7 +141,8 @@ python main.py
     pelos seus jogadores. Em **Carreira** fica o histórico de cada temporada e a sua reputação.
 
 Em todas as narrações, súmulas e mensagens, o jogador aparece com a posição depois do nome, por exemplo
-`Rodrigão (ATA)`. Nos lances da partida e na súmula, o nome vem pintado com a cor do time dele.
+`Rodrigão (ATA)`. Nos lances da partida e na súmula, o nome vem pintado com a cor do time dele. Cada clube tem
+uma cor primária e uma secundária, e o nome dele aparece com um gradiente entre as duas.
 
 ## Objetivo
 

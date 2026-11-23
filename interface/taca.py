@@ -334,14 +334,14 @@ def pintar_corpo(pixels, ombro_y, cor):
 
 def pintar_braco(pixels, ombro, mao, lado, cor):
     """
-    Pinta um braço, com a manga na cor do clube.
+    Pinta um braço, com a manga na cor secundária do clube.
 
     Args:
         pixels (list[list]): Grade de cores da arte.
         ombro (tuple): Coluna e linha do ombro.
         mao (tuple): Coluna e linha da mão.
         lado (int): -1 para o braço esquerdo e 1 para o direito.
-        cor (str): Cor da camisa.
+        cor (str): Cor da manga.
     """
     cotovelo = posicao_do_cotovelo(ombro, mao, lado)
     manga = (ombro[0] + (cotovelo[0] - ombro[0]) * 0.6, ombro[1] + (cotovelo[1] - ombro[1]) * 0.6)
@@ -350,19 +350,19 @@ def pintar_braco(pixels, ombro, mao, lado, cor):
     pintar_segmento(pixels, ombro, manga, 2, cor)
 
 
-def criar_confetes(cor, taca):
+def criar_confetes(cores, taca):
     """
     Sorteia os confetes da comemoração, sem mexer no sorteio do jogo.
 
     Args:
-        cor (str): Cor do clube, usada em parte dos confetes.
+        cores (tuple[str, str]): Cores primária e secundária do clube, usadas em parte dos confetes.
         taca (dict): Dados da taça, cujo tom claro colore outra parte deles.
 
     Returns:
         list[tuple]: Coluna, linha inicial, velocidade, fase do balanço e cor de cada confete.
     """
     sorteio = random.Random(LARGURA_ARTE)
-    cores = (cor, cor, taca["paleta"]["claro"], CONFETE_CLARO)
+    cores = (*cores, taca["paleta"]["claro"], CONFETE_CLARO)
     return [
         (
             sorteio.uniform(0, LARGURA_ARTE - 1),
@@ -390,7 +390,7 @@ def pintar_confetes(pixels, confetes, tempo):
             pintar(pixels, coluna + math.sin(tempo * 0.12 + fase) * 1.5, linha % ALTURA_ARTE, cor)
 
 
-def pixels_do_quadro(cor, confetes, numero, taca):
+def pixels_do_quadro(cores, confetes, numero, taca):
     """
     Monta a grade de cores de um quadro da animação.
 
@@ -398,7 +398,7 @@ def pixels_do_quadro(cor, confetes, numero, taca):
     de brilho passa por ela e os confetes caem. O último quadro é a imagem final, com a taça parada no alto.
 
     Args:
-        cor (str): Cor do clube.
+        cores (tuple[str, str]): Cores primária (camisa) e secundária (mangas) do clube.
         confetes (list[tuple]): Confetes criados por criar_confetes.
         numero (int): Número do quadro, de 0 a TOTAL_QUADROS.
         taca (dict): Dados da taça, um dos valores de TACAS.
@@ -417,10 +417,10 @@ def pixels_do_quadro(cor, confetes, numero, taca):
     faixa = (festa * 3) % 1 * 44 - 10 if 0 < festa < 1 else None
     if numero >= QUADROS_SUBIDA:
         pintar_confetes(pixels, confetes, numero - QUADROS_SUBIDA)
-    pintar_corpo(pixels, ombro_y, cor)
+    pintar_corpo(pixels, ombro_y, cores[0])
     maos = {lado: (CENTRO_ARTE + lado * 7, mao_y) for lado in (-1, 1)}
     for lado, mao in maos.items():
-        pintar_braco(pixels, (CENTRO_ARTE + lado * DISTANCIA_DOS_OMBROS, ombro_y), mao, lado, cor)
+        pintar_braco(pixels, (CENTRO_ARTE + lado * DISTANCIA_DOS_OMBROS, ombro_y), mao, lado, cores[1])
     pintar_taca(pixels, taca, round(mao_y) - 20, faixa)
     for mao in maos.values():
         pintar_disco(pixels, mao[0], mao[1], 1.8, PELE)
@@ -465,7 +465,7 @@ def texto_da_arte(pixels):
     return arte
 
 
-def animar_taca(cor, desenhar_tela, chave_da_taca):
+def animar_taca(cores, desenhar_tela, chave_da_taca):
     """
     Mostra a taça sendo levantada e termina na imagem final.
 
@@ -473,23 +473,23 @@ def animar_taca(cor, desenhar_tela, chave_da_taca):
     janela pequena demais para redesenhar a tela, aparece só a imagem final.
 
     Args:
-        cor (str): Cor do clube.
+        cores (tuple[str, str]): Cores primária e secundária do clube.
         desenhar_tela (callable): Função que recebe a arte e imprime a tela inteira.
         chave_da_taca (str): Chave da taça em TACAS.
     """
     taca = TACAS[chave_da_taca]
-    confetes = criar_confetes(cor, taca)
+    confetes = criar_confetes(cores, taca)
     if TERMINAL_REAL and console.height >= ALTURA_MINIMA_TELA and console.width >= LARGURA_MINIMA_TELA:
         tecla_pressionada()
         console.show_cursor(False)
         try:
             for numero in range(TOTAL_QUADROS):
-                arte = texto_da_arte(pixels_do_quadro(cor, confetes, numero, taca))
+                arte = texto_da_arte(pixels_do_quadro(cores, confetes, numero, taca))
                 desenhar_no_lugar(partial(desenhar_tela, arte))
                 time.sleep(PAUSA_QUADRO)
                 if tecla_pressionada():
                     break
         finally:
             console.show_cursor(True)
-    final = texto_da_arte(pixels_do_quadro(cor, confetes, TOTAL_QUADROS, taca))
+    final = texto_da_arte(pixels_do_quadro(cores, confetes, TOTAL_QUADROS, taca))
     desenhar_no_lugar(partial(desenhar_tela, final))

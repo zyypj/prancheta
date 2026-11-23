@@ -3,7 +3,11 @@
     "id": "ser",
     "nome": "Real Serrano",
     "sigla": "SER",
-    "cor": "red",
+    "cor": "#e53935",
+    "cores": [
+      "#e53935",
+      "#ffc94a"
+    ],
     "forca": 85,
     "nivel": "grande",
     "plano": {
@@ -18,7 +22,11 @@
     "id": "met",
     "nome": "Metropolitano FC",
     "sigla": "MET",
-    "cor": "bright_white",
+    "cor": "#f2f2f2",
+    "cores": [
+      "#f2f2f2",
+      "#9aa7b4"
+    ],
     "forca": 82,
     "nivel": "grande",
     "plano": {
@@ -33,7 +41,11 @@
     "id": "lit",
     "nome": "Litoral Atlético",
     "sigla": "LIT",
-    "cor": "bright_yellow",
+    "cor": "#ffe14d",
+    "cores": [
+      "#ffe14d",
+      "#3fb6ff"
+    ],
     "forca": 79,
     "nivel": "grande",
     "plano": {
@@ -48,7 +60,11 @@
     "id": "uni",
     "nome": "União do Vale",
     "sigla": "UNI",
-    "cor": "green",
+    "cor": "#2ea84a",
+    "cores": [
+      "#2ea84a",
+      "#e8f5e9"
+    ],
     "forca": 75,
     "nivel": "medio",
     "plano": {
@@ -63,7 +79,11 @@
     "id": "gav",
     "nome": "Gaviões de Canoas",
     "sigla": "GAV",
-    "cor": "bright_red",
+    "cor": "#ff3b3b",
+    "cores": [
+      "#ff3b3b",
+      "#f5f5f5"
+    ],
     "forca": 72,
     "nivel": "medio",
     "plano": {
@@ -78,7 +98,11 @@
     "id": "tro",
     "nome": "Tropeiros de Gravataí",
     "sigla": "TRO",
-    "cor": "magenta",
+    "cor": "#a855f7",
+    "cores": [
+      "#a855f7",
+      "#f2c14e"
+    ],
     "forca": 70,
     "nivel": "medio",
     "plano": {
@@ -93,7 +117,11 @@
     "id": "cox",
     "nome": "Coxilha FC",
     "sigla": "COX",
-    "cor": "bright_green",
+    "cor": "#4cd964",
+    "cores": [
+      "#4cd964",
+      "#f7e463"
+    ],
     "forca": 67,
     "nivel": "medio",
     "plano": {
@@ -108,7 +136,11 @@
     "id": "fer",
     "nome": "Ferroviário Sul",
     "sigla": "FER",
-    "cor": "yellow",
+    "cor": "#d4b100",
+    "cores": [
+      "#d4b100",
+      "#e0533d"
+    ],
     "forca": 64,
     "nivel": "pequeno",
     "plano": {
@@ -123,7 +155,11 @@
     "id": "pam",
     "nome": "Pampa EC",
     "sigla": "PAM",
-    "cor": "bright_magenta",
+    "cor": "#ff4fd8",
+    "cores": [
+      "#ff4fd8",
+      "#ffd6f5"
+    ],
     "forca": 61,
     "nivel": "pequeno",
     "plano": {
@@ -138,7 +174,11 @@
     "id": "lag",
     "nome": "Lagoa Azul FC",
     "sigla": "LAG",
-    "cor": "cyan",
+    "cor": "#14b8a6",
+    "cores": [
+      "#14b8a6",
+      "#7dd3fc"
+    ],
     "forca": 58,
     "nivel": "pequeno",
     "plano": {
@@ -153,7 +193,11 @@
     "id": "cha",
     "nome": "Charrua EC",
     "sigla": "CHA",
-    "cor": "dark_orange",
+    "cor": "#ff8a1f",
+    "cores": [
+      "#ff8a1f",
+      "#ffe0b2"
+    ],
     "forca": 66,
     "nivel": "grande",
     "divisao": 2,
@@ -168,7 +212,11 @@
     "id": "gua",
     "nome": "Atlético Guaíba",
     "sigla": "GUA",
-    "cor": "bright_cyan",
+    "cor": "#22d3ee",
+    "cores": [
+      "#22d3ee",
+      "#6c8cff"
+    ],
     "forca": 64,
     "nivel": "medio",
     "divisao": 2,
@@ -183,7 +231,11 @@
     "id": "min",
     "nome": "Minuano FC",
     "sigla": "MIN",
-    "cor": "white",
+    "cor": "#c8ccd2",
+    "cores": [
+      "#c8ccd2",
+      "#8ecbff"
+    ],
     "forca": 63,
     "nivel": "medio",
     "divisao": 2,
@@ -198,7 +250,11 @@
     "id": "taq",
     "nome": "Taquari EC",
     "sigla": "TAQ",
-    "cor": "gold1",
+    "cor": "#ffd400",
+    "cores": [
+      "#ffd400",
+      "#3ccf6e"
+    ],
     "forca": 61,
     "nivel": "pequeno",
     "divisao": 2,
@@ -213,7 +269,11 @@
     "id": "imp",
     "nome": "Imperial de Viamão",
     "sigla": "IMP",
-    "cor": "orchid",
+    "cor": "#d86bd8",
+    "cores": [
+      "#d86bd8",
+      "#ffd76b"
+    ],
     "forca": 60,
     "nivel": "pequeno",
     "divisao": 2,
@@ -228,7 +288,11 @@
     "id": "fro",
     "nome": "Fronteira FC",
     "sigla": "FRO",
-    "cor": "spring_green3",
+    "cor": "#10d06a",
+    "cores": [
+      "#10d06a",
+      "#eafff2"
+    ],
     "forca": 58,
     "nivel": "pequeno",
     "divisao": 2,
@@ -243,7 +307,11 @@
     "id": "jac",
     "nome": "Estrela do Jacuí",
     "sigla": "JAC",
-    "cor": "indian_red",
+    "cor": "#e06666",
+    "cores": [
+      "#e06666",
+      "#ffd24d"
+    ],
     "forca": 57,
     "nivel": "pequeno",
     "divisao": 2,
@@ -258,7 +326,11 @@
     "id": "car",
     "nome": "Carreteiro EC",
     "sigla": "CAR",
-    "cor": "light_salmon3",
+    "cor": "#e0905f",
+    "cores": [
+      "#e0905f",
+      "#fff1d6"
+    ],
     "forca": 56,
     "nivel": "pequeno",
     "divisao": 2,
@@ -273,7 +345,11 @@
     "id": "mis",
     "nome": "Missões FC",
     "sigla": "MIS",
-    "cor": "khaki1",
+    "cor": "#f7ef8a",
+    "cores": [
+      "#f7ef8a",
+      "#d9734e"
+    ],
     "forca": 55,
     "nivel": "pequeno",
     "divisao": 2,
@@ -288,7 +364,11 @@
     "id": "cer",
     "nome": "Cerro Largo AC",
     "sigla": "CER",
-    "cor": "medium_purple",
+    "cor": "#8b7fe8",
+    "cores": [
+      "#8b7fe8",
+      "#e4dcff"
+    ],
     "forca": 53,
     "nivel": "pequeno",
     "divisao": 2,
