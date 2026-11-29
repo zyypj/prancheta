@@ -1,7 +1,7 @@
 import random
 import re
 
-MARCACAO_DE_COR = re.compile(r"\[/?[a-z_0-9 ]*\]")
+MARCACAO_DE_COR = re.compile(r"\[/?[a-z_0-9 #]*\]")
 
 
 def carregar_frases(linhas):
@@ -31,7 +31,7 @@ def sem_cores(texto):
     Tira as marcações de cor do rich de um texto, para gravá-lo em arquivo.
 
     Args:
-        texto (str): Texto que pode ter marcações como "[green]" e "[/]".
+        texto (str): Texto que pode ter marcações como "[green]", "[#ff3b3b]" e "[/]".
 
     Returns:
         str: Texto puro.
