@@ -1,5 +1,6 @@
 import json
 import os
+import pickle
 
 
 def ler_json(caminho, padrao=None):
@@ -23,16 +24,37 @@ def ler_json(caminho, padrao=None):
         return padrao
 
 
-def gravar_json(caminho, dados):
+def ler_pickle(caminho, padrao=None):
     """
-    Grava dados em um arquivo JSON.
+    Lê um arquivo binário gravado com pickle.
 
-    Cria a pasta de destino se ela não existir e escreve o arquivo em UTF-8, com acentos preservados e
-    indentação de 2 espaços. Erros de sistema de arquivos ou dados que não podem ser convertidos para JSON são
-    capturados por try/except e indicados no retorno.
+    O arquivo é aberto em modo binário dentro de um try/except: se ele não existir, não puder ser lido, estiver
+    cortado ou não for um pickle válido, a função não interrompe o jogo e devolve o valor padrão.
 
     Args:
-        caminho (str | Path): Caminho do arquivo JSON.
+        caminho (str | Path): Caminho do arquivo pickle.
+        padrao (Any): Valor devolvido em caso de erro. Padrão: None.
+
+    Returns:
+        Any: Objeto Python guardado no arquivo ou o valor padrão em caso de erro.
+    """
+    try:
+        with open(caminho, "rb") as arquivo:
+            return pickle.load(arquivo)
+    except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ImportError, IndexError, TypeError, ValueError):
+        return padrao
+
+
+def gravar_pickle(caminho, dados):
+    """
+    Grava dados em um arquivo binário com pickle.
+
+    Cria a pasta de destino se ela não existir e escreve os dados em modo binário. O pickle guarda os tipos do
+    Python como eles são, então tuplas continuam tuplas ao serem lidas de volta. Erros de sistema de arquivos
+    ou dados que o pickle não consegue gravar são capturados por try/except e indicados no retorno.
+
+    Args:
+        caminho (str | Path): Caminho do arquivo pickle.
         dados (Any): Dados a serem gravados.
 
     Returns:
@@ -40,10 +62,10 @@ def gravar_json(caminho, dados):
     """
     try:
         os.makedirs(os.path.dirname(caminho), exist_ok=True)
-        with open(caminho, "w", encoding="utf-8") as arquivo:
-            json.dump(dados, arquivo, ensure_ascii=False, indent=2)
+        with open(caminho, "wb") as arquivo:
+            pickle.dump(dados, arquivo)
         return True
-    except (OSError, TypeError, ValueError):
+    except (OSError, pickle.PicklingError, AttributeError, TypeError):
         return False
 
 
