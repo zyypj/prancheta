@@ -174,7 +174,7 @@ prancheta/
 
 | Arquivo                       | Formato | Conteúdo                                                    |
 |-------------------------------|---------|-------------------------------------------------------------|
-| `dados/saves/<técnico>.json`  | JSON    | estado completo da carreira                                 |
+| `dados/saves/<técnico>.pkl`   | pickle  | estado completo da carreira, em binário                     |
 | `dados/ranking.csv`           | CSV     | técnico, clube, posição, pontos, pontuação, desfecho e data |
 | `dados/sumulas/<técnico>.txt` | TXT     | súmula de cada partida do jogador                           |
 
